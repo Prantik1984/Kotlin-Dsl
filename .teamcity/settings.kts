@@ -1,5 +1,4 @@
 import jetbrains.buildServer.configs.kotlin.*
-import jetbrains.buildServer.configs.kotlin.vcs.GitVcsRoot
 
 /*
 The settings script is an entry point for defining a TeamCity
@@ -27,8 +26,6 @@ version = "2026.3"
 
 project {
 
-    vcsRoot(Kotlin)
-
     buildType(Test)
 }
 
@@ -36,20 +33,9 @@ object Test : BuildType({
     name = "Test"
 
     vcs {
-        root(Kotlin)
+        root(DslContext.settingsRoot)
 
         checkoutMode = CheckoutMode.ON_AGENT
         cleanCheckout = true
-    }
-})
-
-object Kotlin : GitVcsRoot({
-    name = "Kotlin"
-    url = "https://github.com/Prantik1984/Kotlin-Dsl.git"
-    branch = "main"
-    branchSpec = "+:refs/heads/*"
-    authMethod = password {
-        userName = "prantik.sarmah84@gmail.com"
-        password = "credentialsJSON:ec87ab0e-a303-4124-a331-d25b297c8629"
     }
 })
